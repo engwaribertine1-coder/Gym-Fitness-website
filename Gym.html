@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PowerFit Gym</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #0a0a0a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ff4d00;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover { color: #ff4d00; }
+
+.nav-btn {
+  background: #ff4d00 !important;
+  color: #fff !important;
+  padding: 10px 24px;
+  border-radius: 5px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #ff4d0033 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-block;
+  background: #ff4d0022;
+  color: #ff4d00;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  border: 1px solid #ff4d0044;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero-content h1 span { color: #ff4d00; }
+
+.hero-content p {
+  font-size: 18px;
+  color: #aaa;
+  margin-bottom: 36px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 36px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: #ff4d00;
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover { background: #e04400; transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: #ff4d00;
+  border: 2px solid #ff4d00;
+}
+
+.btn-outline:hover { background: #ff4d00; color: #fff; transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.hero-stat h3 {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ff4d00;
+}
+
+.hero-stat p {
+  font-size: 13px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0;
+}
+
+/* PROGRAMS */
+.programs {
+  padding: 80px 60px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.section-tag {
+  color: #ff4d00;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.programs h2 {
+  font-size: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.programs > p {
+  color: #888;
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.program-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 36px 24px;
+  border: 1px solid #252525;
+  transition: all 0.3s;
+  text-align: left;
+}
+
+.program-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff4d00;
+  box-shadow: 0 10px 30px rgba(255,77,0,0.15);
+}
+
+.program-icon { font-size: 44px; margin-bottom: 16px; }
+.program-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
+.program-card p { color: #888; font-size: 14px; line-height: 1.7; }
+
+/* ABOUT */
+.about {
+  padding: 80px 60px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-text { flex: 1; min-width: 280px; }
+.about-text h2 { font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; line-height: 1.2; }
+.about-text h2 span { color: #ff4d00; }
+.about-text p { color: #888; line-height: 1.8; font-size: 16px; margin-bottom: 16px; }
+
+.about-stats {
+  flex: 1;
+  min-width: 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-box {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid #252525;
+}
+
+.stat-box h3 { font-size: 36px; color: #ff4d00; font-weight: 900; }
+.stat-box p { color: #888; font-size: 13px; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* PRICING */
+.pricing {
+  padding: 80px 60px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.pricing h2 { font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+.pricing > p { color: #888; margin-bottom: 50px; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 40px 28px;
+  border: 1px solid #252525;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.pricing-card.popular {
+  border-color: #ff4d00;
+  transform: scale(1.05);
+}
+
+.popular-tag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4d00;
+  color: #fff;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pricing-card h3 { font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; }
+.pricing-card .price { font-size: 48px; font-weight: 900; color: #ff4d00; margin-bottom: 4px; }
+.pricing-card .period { color: #888; font-size: 14px; margin-bottom: 28px; }
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.pricing-features li {
+  padding: 8px 0;
+  color: #aaa;
+  font-size: 14px;
+  border-bottom: 1px solid #252525;
+}
+
+.pricing-features li::before { content: "✓ "; color: #ff4d00; font-weight: 700; }
+
+/* TRAINERS */
+.trainers {
+  padding: 80px 60px;
+  background: #0a0a0a;
+  text-align: center;
+}
+
+.trainers h2 { font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+.trainers > p { color: #888; margin-bottom: 50px; }
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.trainer-card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 36px 24px;
+  border: 1px solid #252525;
+  transition: all 0.3s;
+}
+
+.trainer-card:hover { border-color: #ff4d00; transform: translateY(-5px); }
+
+.trainer-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ff4d0022;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 16px;
+  border: 2px solid #ff4d00;
+}
+
+.trainer-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.trainer-card .specialty { color: #ff4d00; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.trainer-card p { color: #888; font-size: 14px; line-height: 1.6; }
+
+/* CONTACT */
+.contact {
+  padding: 80px 60px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.contact h2 { font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+.contact > p { color: #888; margin-bottom: 50px; }
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  background: #1a1a1a;
+  border: 1px solid #252525;
+  border-radius: 8px;
+  padding: 16px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus { border-color: #ff4d00; }
+
+.contact-form select option { background: #1a1a1a; }
+.contact-form textarea { height: 120px; resize: none; }
+
+.contact-form button {
+  background: #ff4d00;
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover { background: #e04400; }
+
+/* FOOTER */
+footer {
+  padding: 30px 60px;
+  background: #050505;
+  text-align: center;
+  color: #555;
+  border-top: 1px solid #1a1a1a;
+  font-size: 14px;
+}
+
+footer span { color: #ff4d00; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  nav ul { display: none; }
+  .hero-content h1 { font-size: 36px; }
+  .about, .programs, .pricing, .trainers, .contact { padding: 60px 20px; }
+  .pricing-card.popular { transform: scale(1); }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <div class="logo">⚡ PowerFit</div>
+    <ul>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#contact" class="nav-btn">Join Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🔥 No Pain No Gain</div>
+      <h1>Transform Your<br><span>Body & Mind</span></h1>
+      <p>Join PowerFit Gym and start your fitness journey today. Professional trainers, modern equipment and a community that pushes you to be your best!</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Start Free Trial</a>
+        <a href="#programs" class="btn btn-outline">View Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3>500+</h3>
+          <p>Active Members</p>
+        </div>
+        <div class="hero-stat">
+          <h3>15+</h3>
+          <p>Expert Trainers</p>
+        </div>
+        <div class="hero-stat">
+          <h3>10+</h3>
+          <p>Years Experience</p>
+        </div>
+        <div class="hero-stat">
+          <h3>50+</h3>
+          <p>Classes Weekly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+
+  <section class="programs" id="programs">
+    <div class="section-tag">What We Offer</div>
+    <h2>Our Programs</h2>
+    <p>Find the perfect workout program for your fitness goals</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">💪</div>
+        <h3>Strength Training</h3>
+        <p>Build muscle and increase strength with our professional weight training programs designed for all levels.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏃</div>
+        <h3>Cardio & Endurance</h3>
+        <p>Improve your cardiovascular health and burn fat with our high intensity cardio programs.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🧘</div>
+        <h3>Yoga & Flexibility</h3>
+        <p>Improve flexibility, reduce stress and find balance with our yoga and stretching classes.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🥊</div>
+        <h3>Boxing & MMA</h3>
+        <p>Learn self defense and get in amazing shape with our boxing and mixed martial arts classes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <div class="section-tag">Who We Are</div>
+      <h2>Why Choose <span>PowerFit?</span></h2>
+      <p>At PowerFit, we believe fitness is not just about looking good — it's about feeling strong, healthy and confident every single day.</p>
+      <p>Our state-of-the-art facility is equipped with the latest fitness equipment and staffed by certified professional trainers who are passionate about helping you reach your goals.</p>
+      <br>
+      <a href="#contact" class="btn btn-primary">Join Us Today</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <h3>500+</h3>
+        <p>Happy Members</p>
+      </div>
+      <div class="stat-box">
+        <h3>15+</h3>
+        <p>Pro Trainers</p>
+      </div>
+      <div class="stat-box">
+        <h3>10+</h3>
+        <p>Years Open</p>
+      </div>
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Gym Access</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+
+  <section class="pricing" id="pricing">
+    <div class="section-tag">Membership Plans</div>
+    <h2>Choose Your Plan</h2>
+    <p>Affordable plans for every fitness level and budget</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="price">$29</div>
+        <div class="period">per month</div>
+        <ul class="pricing-features">
+          <li>Gym Access (6am - 10pm)</li>
+          <li>Basic Equipment Use</li>
+          <li>2 Group Classes/Week</li>
+          <li>Locker Room Access</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="display:block; text-align:center;">Get Started</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-tag">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="price">$49</div>
+        <div class="period">per month</div>
+        <ul class="pricing-features">
+          <li>24/7 Gym Access</li>
+          <li>All Equipment Use</li>
+          <li>Unlimited Group Classes</li>
+          <li>1 Personal Training Session</li>
+          <li>Nutrition Guidance</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="display:block; text-align:center;">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Elite</h3>
+        <div class="price">$89</div>
+        <div class="period">per month</div>
+        <ul class="pricing-features">
+          <li>24/7 VIP Gym Access</li>
+          <li>All Equipment Use</li>
+          <li>Unlimited Group Classes</li>
+          <li>4 Personal Training Sessions</li>
+          <li>Full Nutrition Plan</li>
+          <li>Recovery & Spa Access</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="display:block; text-align:center;">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+
+  <section class="trainers" id="trainers">
+    <div class="section-tag">Our Team</div>
+    <h2>Meet Our Trainers</h2>
+    <p>Certified professionals dedicated to your fitness success</p>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-avatar">💪</div>
+        <h3>Marcus Johnson</h3>
+        <div class="specialty">Strength & Conditioning</div>
+        <p>10 years experience helping clients build muscle and increase strength safely and effectively.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">🏃</div>
+        <h3>Sarah Williams</h3>
+        <div class="specialty">Cardio & Weight Loss</div>
+        <p>Specialist in cardio training and weight loss programs with over 8 years of experience.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">🧘</div>
+        <h3>Lisa Chen</h3>
+        <div class="specialty">Yoga & Mindfulness</div>
+        <p>Certified yoga instructor passionate about helping clients find balance between body and mind.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">🥊</div>
+        <h3>David Martinez</h3>
+        <div class="specialty">Boxing & MMA</div>
+        <p>Former professional boxer with 12 years of experience in combat sports and fitness training.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+    <div class="section-tag">Get Started</div>
+    <h2>Start Your Free Trial</h2>
+    <p>Sign up today and get your first week absolutely free!</p>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Full Name" />
+      <input type="email" placeholder="Your Email Address" />
+      <input type="tel" placeholder="Your Phone Number" />
+      <select>
+        <option value="">Select Your Goal</option>
+        <option>Build Muscle</option>
+        <option>Lose Weight</option>
+        <option>Improve Fitness</option>
+        <option>Stress Relief</option>
+        <option>Learn Boxing/MMA</option>
+      </select>
+      <textarea placeholder="Any questions or special requirements?"></textarea>
+      <button onclick="alert('Welcome to PowerFit! We will contact you within 24 hours to set up your free trial! 💪')">Start Free Trial</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>Built with ❤️ by <span>Engwari</span> | © 2026 PowerFit Gym | All rights reserved</p>
+  </footer>
+
+</body>
+</html>
